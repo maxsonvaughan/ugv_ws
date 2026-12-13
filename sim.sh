@@ -5,6 +5,10 @@ source /opt/ros/humble/setup.bash
 export DISPLAY=:1
 export LIBGL_ALWAYS_SOFTWARE=1
 export UGV_MODEL=ugv_rover
+if ! ros2 pkg prefix gazebo_ros >/dev/null 2>&1; then
+  echo ">>> Installing Gazebo ROS plugins (first time only)..."
+  apt-get update -qq && apt-get install -y -qq ros-humble-gazebo-ros-pkgs ros-humble-teleop-twist-keyboard
+fi
 if [ ! -d install/ugv_gazebo ]; then
   echo ">>> Building rover packages (first time only)..."
   colcon build --packages-select ugv_description ugv_gazebo || { echo "BUILD FAILED - copy the lines above to Claude"; exit 1; }
