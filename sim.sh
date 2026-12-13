@@ -2,6 +2,8 @@
 # Build and launch the UGV Rover Gazebo simulator (Codespaces).
 cd "$(dirname "$0")"
 source /opt/ros/humble/setup.bash
+# stop any simulator left running from an earlier try (a second gzserver exits with code 255)
+pkill -f gzserver 2>/dev/null; pkill -f gzclient 2>/dev/null; sleep 1
 export DISPLAY=:1
 export LIBGL_ALWAYS_SOFTWARE=1
 export UGV_MODEL=ugv_rover
@@ -14,5 +16,6 @@ if [ ! -d install/ugv_gazebo ]; then
   colcon build --packages-select ugv_description ugv_gazebo || { echo "BUILD FAILED - copy the lines above to Claude"; exit 1; }
 fi
 source install/setup.bash
+[ -f /usr/share/gazebo/setup.sh ] && source /usr/share/gazebo/setup.sh
 echo ">>> Launching Gazebo. Open the Ports tab -> 6080 -> Connect (password: vscode)."
 ros2 launch ugv_gazebo bringup.launch.py
