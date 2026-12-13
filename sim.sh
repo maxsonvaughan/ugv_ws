@@ -17,5 +17,7 @@ if [ ! -d install/ugv_gazebo ]; then
 fi
 source install/setup.bash
 [ -f /usr/share/gazebo/setup.sh ] && source /usr/share/gazebo/setup.sh
+# let Gazebo find the rover's world and model files
+export GAZEBO_MODEL_PATH="$PWD/install/ugv_gazebo/share/ugv_gazebo/models:$GAZEBO_MODEL_PATH"
 echo ">>> Launching Gazebo. Open the Ports tab -> 6080 -> Connect (password: vscode)."
 ros2 launch ugv_gazebo bringup.launch.py
