@@ -5,9 +5,9 @@ source /opt/ros/humble/setup.bash
 export DISPLAY=:1
 export LIBGL_ALWAYS_SOFTWARE=1
 export UGV_MODEL=ugv_rover
-if ! ros2 pkg prefix gazebo_ros >/dev/null 2>&1; then
+if ! ros2 pkg prefix gazebo_ros >/dev/null 2>&1 || ! ros2 pkg prefix joint_state_publisher_gui >/dev/null 2>&1; then
   echo ">>> Installing Gazebo ROS plugins (first time only)..."
-  apt-get update -qq && apt-get install -y -qq ros-humble-gazebo-ros-pkgs ros-humble-teleop-twist-keyboard
+  apt-get update -qq && apt-get install -y -qq ros-humble-gazebo-ros-pkgs ros-humble-teleop-twist-keyboard ros-humble-joint-state-publisher-gui ros-humble-joint-state-publisher ros-humble-robot-state-publisher ros-humble-xacro
 fi
 if [ ! -d install/ugv_gazebo ]; then
   echo ">>> Building rover packages (first time only)..."
