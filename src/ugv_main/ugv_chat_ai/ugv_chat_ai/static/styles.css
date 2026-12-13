@@ -115,6 +115,21 @@ body {
   background-color: hsl(235, 50%, 35%);
 }
 
+.input-actions {
+  display: flex;
+  align-items: center;
+}
+
+.clipboard-status {
+  min-height: 1em;
+  margin: 6px 5px 0;
+  font-size: 0.8rem;
+}
+
+.clipboard-status.error {
+  color: hsl(0, 75%, 75%);
+}
+
 .message {
   display: inline-block;
   max-width: 70%;

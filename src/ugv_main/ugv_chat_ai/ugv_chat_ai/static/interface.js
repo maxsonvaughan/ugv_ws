@@ -33,9 +33,38 @@ function autoScroll() {
   }
 }
 
+async function pasteFromClipboard() {
+  const status = document.getElementById("clipboard-status");
+  if (!navigator.clipboard || !navigator.clipboard.readText) {
+    status.textContent = "Clipboard reading requires HTTPS or localhost. You can paste with Ctrl+V.";
+    status.classList.add("error");
+    return;
+  }
+
+  try {
+    const text = await navigator.clipboard.readText();
+    if (!text) {
+      status.textContent = "The clipboard is empty.";
+      status.classList.remove("error");
+      return;
+    }
+
+    const start = userInputElem.selectionStart ?? userInputElem.value.length;
+    const end = userInputElem.selectionEnd ?? userInputElem.value.length;
+    userInputElem.setRangeText(text, start, end, "end");
+    userInputElem.focus();
+    status.textContent = "Pasted clipboard text.";
+    status.classList.remove("error");
+  } catch (error) {
+    status.textContent = "Clipboard access was denied. Allow it in your browser, or paste with Ctrl+V.";
+    status.classList.add("error");
+  }
+}
+
 // Event listeners for functions above
 //modelToggle.addEventListener("change", handleModelToggle);
 document.getElementById("user-input").addEventListener("keydown", handleInputKeydown);
+document.getElementById("pasteBtn").addEventListener("click", pasteFromClipboard);
 
 document;
 chatMessagesDiv.addEventListener("scroll", function () {
