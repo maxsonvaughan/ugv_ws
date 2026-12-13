@@ -1,0 +1,10 @@
+{
+  "name": "UGV Rover sim",
+  "image": "osrf/ros:humble-desktop-full",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": { "6080": { "label": "Desktop (password: vscode)" } },
+  "hostRequirements": { "cpus": 4 }
+}
