@@ -31,8 +31,12 @@
           id="user-input"
           name="user_input"
           placeholder="Type your message..."></textarea>
-          <button class="button" type="submit" id="submitBtn">Send</button>
+          <div class="input-actions">
+            <button class="button" type="button" id="pasteBtn">Paste</button>
+            <button class="button" type="submit" id="submitBtn">Send</button>
+          </div>
         </form>
+        <p class="clipboard-status" id="clipboard-status" role="status" aria-live="polite"></p>
       </div>
     </div>
     <script defer src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
